@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Chat</title>
+    <style>
+        form{
+            height: 500px;
+            width: 40%;
+            border:1px solid black;
+            margin-left: 30%;
+            margin-top: 10%;
+            padding: 20px;
+        }
+        button{
+            height: 30px;
+            width: 20%;
+            margin-left: 40%;
+        }
+    </style>
+</head>
+<body>
+    <form method="post" action="/chats">
+        <h2 style="text-align: center;">Chat Here</h2>
+        <input type="text" name="from" placeholder="Who r u">
+        <br>
+        <br>
+        <br>
+        <input type="text" name="to" placeholder="Whom to send msg...">
+        <br>
+        <br>
+        <br>
+        <label for="message">Message:</label>
+        <textarea name="message" ></textarea>
+        <br>
+        <br>
+        <button style="background-color: green;border-radius: 5px;">Submit</button>
+        
+    </form>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Whatsapp</title>
+    <style>
+        .chats{
+            width:300px;
+            background-color: aliceblue;
+            display: inline-block;
+            padding: 10px;
+            margin: 10px;
+        }
+        .msg{
+            padding: 5px;
+            background-color: aqua;
+            border-radius: 15px;
+            margin-left:15px ;
+        }
+        .to{
+            margin-left:75% ;
+        }
+        .add{
+            height: 50px;
+            width:200px;
+            background-color:aquamarine;
+            border-radius: 20px;
+            cursor: pointer;
+             margin-left:75% ;
+        }
+        .date{
+            margin-left:60% ;
+        }
+        .inchat{
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chats</h1>
+    <% for(let chat of chats){ %>
+            <div class="chats">
+            <hr>
+            <p>From: <i><%=chat.from%></i></p>
+            <p class="msg">Message: <%=chat.message%></p>
+            <p class="to">To: <i><%=chat.to%></i></p>
+            <p class="to"><%= chat.created_at.toString().split(" ")[4]%></p>
+            <p class="date"><%= chat.created_at.toString().split(" ").slice(0,4).join(" ")%></p>
+            <span>
+            <form class="inchat" action="/chats/<%=chat.id%>/edit">
+                <button  >Edit</button>
+            </form>
+            <form class="inchat" method="post" action="/chats/<%=chat.id%>?_method=DELETE">
+                <button >Delete</button>
+            </form>
+            </span>
+            </div>
+
+            <%}%>
+
+            <form action="/chats/new">
+               <button class="add">Add New Chat</button> 
+            </form>
+            
+</body>
+</html>
+
+    
+    

@@ -1,0 +1,10 @@
+span{
+    font-size: 3rem;
+    margin: 10px;
+}
+
+.ticket{
+    border: 1px solid white;
+    padding: 10px;
+    border-radius: 15px;
+}

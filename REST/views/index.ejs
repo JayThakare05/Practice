@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Posts</title>
+</head>
+<body>
+    <h1>All Posts</h1>
+
+    <ul>
+        <% posts.forEach(post => { %>
+            <li>
+                <strong><%= post.username %>:</strong>
+                <%= post.content %>
+                <a href="http://localhost:8080/posts/<%=post.id %>">See in detail</a>
+                <a href="http://localhost:8080/posts/<%=post.id %>/edit">Edit</a>
+                <form method="post" action="/posts/<%= post.id%>?_method=DELETE"><button>delete</button></form> 
+            </li>
+           
+        <% }) %>
+    </ul>
+    <a href="http://localhost:8080/posts/new">Create New Account</a>
+</body>
+</html>
